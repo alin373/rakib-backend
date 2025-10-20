@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>V3 Radio — Live Broadcast</title>
+
+  <!-- Firebase SDKs (compat - quick paste). Replace firebaseConfig below with your project's config -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // ====== PASTE YOUR FIREBASE CONFIG HERE ======
+    // const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", messagingSenderId: "...", appId: "..." };
+    //
+    // THEN UNCOMMENT THIS:
+    // firebase.initializeApp(firebaseConfig);
+    // const auth = firebase.auth();
+    // const firestore = firebase.firestore();
+    // const storage = firebase.storage();
+    //
+    // NOTE: You must enable Email/Password in Firebase Auth and set Firestore rules for testing or production as you wish.
+  </script>
+  <style>
+    /* quick in-file fallback if user doesn't add style.css yet */
+  </style>
+</head>
+<body>
+  <div id="app" class="v3-root">
+    <!-- AUTH / LOGIN -->
+    <div id="authPanel" class="card">
+      <h2>Sign In to V3 Radio</h2>
+      <input id="authEmail" type="email" placeholder="Email" />
+      <input id="authPass" type="password" placeholder="Password" />
+      <div class="row">
+        <button id="signupBtn">Sign Up</button>
+        <button id="loginBtn">Log In</button>
+        <button id="logoutBtn" style="display:none">Log Out</button>
+      </div>
+      <div id="authStatus" class="muted"></div>
+    </div>
+
+    <!-- PROFILE QUESTIONS (after signup/login) -->
+    <div id="profilePanel" class="card hidden">
+      <h3>Complete your profile</h3>
+      <input id="profileName" placeholder="Display name (public)" />
+      <input id="profileJob" placeholder="What is your job?" />
+      <input id="profileAddress" placeholder="Address / City" />
+      <textarea id="profileBio" placeholder="Short caption / bio"></textarea>
+      <button id="saveProfileBtn">Save Profile</button>
+      <div id="profileSaveStatus" class="muted"></div>
+    </div>
+
+    <!-- MAIN APP (visible after login/profile) -->
+    <div id="mainPanel" class="hidden">
+      <header class="topbar">
+        <h1>V3 Radio</h1>
+        <div class="userinfo">
+          <span id="userLabel"></span>
+          <button id="openProfile">Edit Profile</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- left column: live controls + status -->
+        <section class="card controlCard">
+          <h2>Broadcast Controls</h2>
+          <div class="controls">
+            <button id="startBtn">Start Talking</button>
+            <button id="stopBtn">Stop Talking</button>
+            <button id="listenBtn">Start Listening</button>
+            <div class="statusLine">
+              <span>👥 Listeners: <strong id="listenerCount">0</strong></span>
+              <span id="broadcastStatus" class="muted"></span>
+            </div>
+            <div class="small muted">Tip: Click "Start Listening" once to allow audio playback (browser autplay rules).</div>
+          </div>
+
+          <hr/>
+
+          <h3>Invite / Guests</h3>
+          <div>
+            <label>Invite user socket ID</label>
+            <input id="inviteId" placeholder="socket id (optional)" />
+            <button id="inviteBtn">Invite Guest</button>
+          </div>
+        </section>
+
+        <!-- middle column: sections & saved videos -->
+        <section class="card contentCard">
+          <nav class="sections">
+            <button class="sectionBtn" data-section="corruption">Corruption</button>
+            <button class="sectionBtn" data-section="news">News</button>
+            <button class="sectionBtn" data-section="protest">Protest</button>
+            <button class="sectionBtn" data-section="onevzero">OneVZero</button>
+            <button class="sectionBtn" data-section="deepTalk">DeepTalk</button>
+            <button class="sectionBtn" data-section="saved">Saved Videos</button>
+          </nav>
+
+          <div id="sectionTitle"><h3>Welcome — choose a section</h3></div>
+          <div id="sectionContent" class="sectionContent">
+            <!-- dynamic content -->
+            <div id="sectionMessages"></div>
+          </div>
+
+          <hr/>
+          <h4>Save a short video / clip (optional)</h4>
+          <input id="videoFile" type="file" accept="video/*,video/mp4,video/webm" />
+          <button id="uploadVideoBtn">Upload & Save</button>
+          <div id="uploadStatus" class="muted"></div>
+        </section>
+
+        <!-- right column: messages / letters -->
+        <aside class="card sideCard">
+          <h3>Send a letter to host</h3>
+          <input id="letterName" placeholder="Your name" />
+          <input id="letterEmail" placeholder="Your email" />
+          <textarea id="letterText" placeholder="Write your message..."></textarea>
+          <button id="sendLetterBtn">Send Letter</button>
+
+          <hr/>
+          <h4>Live messages</h4>
+          <div id="messages" class="messagesBox"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- small footer -->
+    <footer class="muted small">V3 Radio — Local test build. Add Firebase config to enable account & saved videos.</footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* style.css - V3 look, mobile-first */
+:root{
+  --bg:#0f1113; --card:#121316; --accent:#00e6b8; --muted:#9aa0a6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:#fff; font-family:Inter,system-ui,Arial;
+  -webkit-font-smoothing:antialiased;
+}
+.v3-root{max-width:1100px;margin:0 auto;padding:18px;}
+.card{background:var(--card);padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.topbar h1{margin:0;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 2fr 320px;gap:12px}
+@media(max-width:980px){.grid{grid-template-columns:1fr;}}
+button{background:var(--accent);color:#012; border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.5}
+.controls .statusLine{margin-top:10px;display:flex;gap:12px;align-items:center}
+.small{font-size:12px}
+.muted{color:var(--muted);font-size:13px}
+.controls button{margin-right:8px}
+input,textarea{width:100%;padding:8px;margin:8px 0;border-radius:8px;border:none;background:#0b0d0f;color:#fff}
+.sections{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sectionBtn{background:transparent;border:1px solid #222;color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+.sectionBtn.active{background:rgba(0,230,184,0.08);border-color:var(--accent);color:var(--accent)}
+.messagesBox{max-height:320px;overflow:auto;padding:8px;background:#0b0d0f;border-radius:8px}
+.sideCard h3{margin-top:0}
